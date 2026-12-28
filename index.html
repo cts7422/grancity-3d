@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8">
+<title>그랑시티 필하우스 3D 조감도</title>
+<meta name="claude:search" content="천안아산역 그랑시티 필하우스 1블록 14개 동을 돌려 보는 3D 조감도. 동·층·호를 고르면 거실에서 보이는 뷰와 햇빛을 볼 수 있고, 타입별 위치와 주출입구·부출입구, 사계절과 밤 모습도 볼 수 있다.">
+<meta name="description" content="천안아산역 그랑시티 필하우스 1블록 14개 동을 손가락으로 돌려 보는 3D 조감도. 동·층·호를 고르면 그 집 거실에서 보이는 뷰와 햇빛을 볼 수 있다.">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css" media="print" onload="this.media='all'">
+<link rel="preload" as="image" href="poster.webp" fetchpriority="high">
+<link rel="modulepreload" href="three.js"><link rel="modulepreload" href="data.js"><link rel="modulepreload" href="world.js"><link rel="modulepreload" href="app.js">
+<script>(function(){var w=/[?&]lite\b/.test(location.search)||(matchMedia("(pointer:coarse)").matches&&(navigator.deviceMemory||8)<=4);["site","mid","far"].forEach(function(n){var l=document.createElement("link");l.rel="preload";l.as="image";l.crossOrigin="anonymous";l.href=n+(w&&n!="far"?"_s":"")+".webp";document.head.appendChild(l)})})()</script>
+<style>#load{position:fixed;inset:0;z-index:9;background:#2f4a2a url(data:image/webp;base64,UklGRk4BAABXRUJQVlA4IEIBAABQDACdASpgAC8APtVao02oJaMiONW9+QAaiWUAy2hIyCdYhCfCrYyHL9J2V+Rv6uHuTTT7YSj2ghJo9zmcYUQVs3vWsw/kTxDraN9RY7vCKKk03eQLusmkhI6ijEYpVw2DyT8jZvbOqAEQAAD+zeTD9LCtCx3RUNhsfYy+shjpXyGRLiq6QXSj3BVAeQXOomBbYBWUv/2PWADn+OQRaIcR6g36CUHLvdv0LpuGlPVghfexsQCEkGZfbubaidgBhBXyRc84O4xlxk+i/EbrIc3T+wqe+gs3Xdrf6eW48DIDDbZNxNhQk1z2Zd7FsnB3E1/Nf5uGPcM6TaaLHobvd7G2uQ/dFXoHekOVXzBzzCBQ0vJ3R4w2g80d1sBXJsN6usedX0J2VZXEt4dKOJzS14QH98LipJaMUjqiMZZr44kYIAAA) center/auto 100% no-repeat;color:#fff;overflow:hidden}#poster{position:absolute;left:50%;top:0;height:100%;width:auto;max-width:none;transform:translateX(calc(-50% - 40px + 3.7037vh))}#lp{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);text-align:center;text-shadow:0 1px 4px rgba(0,0,0,.7);font:15px sans-serif}</style>
+<link rel="stylesheet" href="style.css">
+<style>#osm{position:fixed;right:6px;bottom:2px;z-index:2;font:9px sans-serif;color:#fff;opacity:.45;pointer-events:none}@media(max-width:620px){#dongs button{min-height:calc((100vh - 320px)/18)!important;font-size:17px}#dongs .gt{font-size:15px}#time{min-width:0;width:100%;gap:8px}#time input{max-width:130px}#hh{min-width:92px}#by{font-size:14px}}</style>
+</head><body>
+<canvas id="cv" aria-label="그랑시티 필하우스 3D 조감도"></canvas>
+<div id="tags" aria-hidden="true"></div>
+
+<nav id="near" class="ui" aria-label="타입별로 보기"><span id="types" role="group" aria-label="타입별로 보기"></span></nav>
+<div id="top" class="ui"><button id="out" hidden>← 조감도</button><p id="info" hidden></p></div>
+<button id="full" class="ui">전체화면</button>
+
+<div id="side" class="ui">
+  <div id="unit" hidden>
+    <div id="lines" role="group" aria-label="라인"></div>
+    <div id="lift">
+      <div id="floor"><button id="fup" aria-label="한 층 위">▲</button><output id="fnum"></output><button id="fdn" aria-label="한 층 아래">▼</button></div>
+      <button id="go">거실 뷰</button>
+    </div>
+  </div>
+  <div id="dongs" role="group" aria-label="동"></div>
+</div>
+
+<div id="bar" class="ui">
+  <div id="cams" role="group" aria-label="보는 방향"><button data-c="all">처음</button><button data-c="top">위에서</button><button data-c="south">남서쪽</button><button data-c="west">남동쪽</button><button data-c="north">천안천 쪽</button><button data-c="sta">천안아산역</button></div>
+  <div id="pos" role="group" aria-label="서 있는 곳" hidden><button data-p="in">거실</button><button data-p="left">창가 왼쪽</button><button data-p="mid">중앙</button><button data-p="right">오른쪽</button><button data-p="side" hidden>옆 창</button></div>
+  <div id="season" role="group" aria-label="계절"><button data-d="80">봄</button><button data-d="172">여름</button><button data-d="266">가을</button><button data-d="355" class="on">겨울</button></div>
+  <label id="time"><input id="tm" type="range" min="0" max="24" step="0.25" value="14" aria-label="햇빛 시간"><output id="hh">오후 2시</output><span id="by">천수지 실장 1661-7622</span></label>
+</div>
+<canvas id="map" width="400" height="400" aria-label="보는 방향 지도" hidden></canvas>
+<div id="note" role="status"></div>
+<div id="app" hidden><button id="appx">← 조감도</button></div>
+<div id="load"><img id="poster" src="poster.webp" alt="" fetchpriority="high" decoding="async" onload="" onerror="this.remove()"><div id="lp"><p id="lt">3D 화면 준비 중</p><i><u id="lb"></u></i></div></div>
+<script type="module" src="app.js"></script>
+<script>if('serviceWorker'in navigator&&top===self&&location.protocol==='https:'||location.hostname==='localhost')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+<small id="osm">© OpenStreetMap</small>
+</body></html>
