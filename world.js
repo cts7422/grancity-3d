@@ -1,7 +1,7 @@
 // 천안아산역 그랑시티 필하우스 1블록 3D 조감도: 단지, 땅, 도로, 주변. 좌표 1 = 1m, x 동쪽, z 남쪽
 // 동·호 자리와 도로는 공식 단지배치도(그림 1점 = 0.3003m, 북쪽 기준 41도 돌림)에서 땄다. 하천과 먼 건물은 OpenStreetMap 자료
-import * as T from './three.js'
-import D from './data.js'
+import * as T from './three.js?a=6cf77370'
+import D from './data.js?a=6cf77370'
 export const FL1 = 3.8, FLH = 2.8, PARA = 1.45
 export const topOf = f => FL1 + FLH * (f - 1)
 export const floorY = f => f < 2 ? 0 : FL1 + FLH * (f - 2)

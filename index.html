@@ -5,11 +5,11 @@
 <meta name="description" content="천안아산역 그랑시티 필하우스 1블록 14개 동을 손가락으로 돌려 보는 3D 조감도. 동·층·호를 고르면 그 집 거실에서 보이는 뷰와 햇빛을 볼 수 있다.">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/static/pretendard.min.css" media="print" onload="this.media='all'">
-<link rel="preload" as="image" href="poster.webp" fetchpriority="high">
-<link rel="modulepreload" href="three.js"><link rel="modulepreload" href="data.js"><link rel="modulepreload" href="world.js"><link rel="modulepreload" href="app.js">
-<script>(function(){var w=/[?&]lite\b/.test(location.search)||(matchMedia("(pointer:coarse)").matches&&(navigator.deviceMemory||8)<=4);["site","mid","far"].forEach(function(n){var l=document.createElement("link");l.rel="preload";l.as="image";l.crossOrigin="anonymous";l.href=n+(w&&n!="far"?"_s":"")+".webp";document.head.appendChild(l)})})()</script>
+<link rel="preload" as="image" href="poster.webp?a=6cf77370" fetchpriority="high">
+<link rel="modulepreload" href="three.js?a=6cf77370"><link rel="modulepreload" href="data.js?a=6cf77370"><link rel="modulepreload" href="world.js?c=f4d33aa4"><link rel="modulepreload" href="app.js?c=f4d33aa4">
+<script>(function(){var w=/[?&]lite\b/.test(location.search)||(matchMedia("(pointer:coarse)").matches&&(navigator.deviceMemory||8)<=4);["site","mid","far"].forEach(function(n){var l=document.createElement("link");l.rel="preload";l.as="image";l.crossOrigin="anonymous";l.href=n+(n=="site"&&!matchMedia("(pointer:coarse)").matches?(w?"_s":""):"_t")+".webp?a=6cf77370";document.head.appendChild(l)})})()</script>
 <style>#load{position:fixed;inset:0;z-index:9;background:#2f4a2a url(data:image/webp;base64,UklGRk4BAABXRUJQVlA4IEIBAABQDACdASpgAC8APtVao02oJaMiONW9+QAaiWUAy2hIyCdYhCfCrYyHL9J2V+Rv6uHuTTT7YSj2ghJo9zmcYUQVs3vWsw/kTxDraN9RY7vCKKk03eQLusmkhI6ijEYpVw2DyT8jZvbOqAEQAAD+zeTD9LCtCx3RUNhsfYy+shjpXyGRLiq6QXSj3BVAeQXOomBbYBWUv/2PWADn+OQRaIcR6g36CUHLvdv0LpuGlPVghfexsQCEkGZfbubaidgBhBXyRc84O4xlxk+i/EbrIc3T+wqe+gs3Xdrf6eW48DIDDbZNxNhQk1z2Zd7FsnB3E1/Nf5uGPcM6TaaLHobvd7G2uQ/dFXoHekOVXzBzzCBQ0vJ3R4w2g80d1sBXJsN6usedX0J2VZXEt4dKOJzS14QH98LipJaMUjqiMZZr44kYIAAA) center/auto 100% no-repeat;color:#fff;overflow:hidden}#poster{position:absolute;left:50%;top:0;height:100%;width:auto;max-width:none;transform:translateX(calc(-50% - 40px + 3.7037vh))}#lp{position:absolute;left:50%;bottom:22px;transform:translateX(-50%);text-align:center;text-shadow:0 1px 4px rgba(0,0,0,.7);font:15px sans-serif}</style>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?c=f4d33aa4">
 <style>#osm{position:fixed;right:6px;bottom:2px;z-index:2;font:9px sans-serif;color:#fff;opacity:.45;pointer-events:none}@media(max-width:620px){#dongs button{min-height:calc((100vh - 320px)/18)!important;font-size:17px}#dongs .gt{font-size:15px}#time{min-width:0;width:100%;gap:8px}#time input{max-width:130px}#hh{min-width:92px}#by{font-size:14px}}</style>
 </head><body>
 <canvas id="cv" aria-label="그랑시티 필하우스 3D 조감도"></canvas>
@@ -39,8 +39,8 @@
 <canvas id="map" width="400" height="400" aria-label="보는 방향 지도" hidden></canvas>
 <div id="note" role="status"></div>
 <div id="app" hidden><button id="appx">← 조감도</button></div>
-<div id="load"><img id="poster" src="poster.webp" alt="" fetchpriority="high" decoding="async" onload="" onerror="this.remove()"><div id="lp"><p id="lt">3D 화면 준비 중</p><i><u id="lb"></u></i></div></div>
-<script type="module" src="app.js"></script>
+<div id="load"><img id="poster" src="poster.webp?a=6cf77370" alt="" fetchpriority="high" decoding="async" onload="" onerror="this.remove()"><div id="lp"><p id="lt">3D 화면 준비 중</p><i><u id="lb"></u></i></div></div>
+<script type="module" src="app.js?c=f4d33aa4"></script>
 <script>if('serviceWorker'in navigator&&top===self&&location.protocol==='https:'||location.hostname==='localhost')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
 <small id="osm">© OpenStreetMap</small>
 </body></html>
