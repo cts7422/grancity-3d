@@ -1,7 +1,7 @@
 // 천안아산역 그랑시티 필하우스 1블록 3D 조감도: 단지, 땅, 도로, 주변. 좌표 1 = 1m, x 동쪽, z 남쪽
 // 동·호 자리와 도로는 공식 단지배치도(그림 1점 = 0.3003m, 북쪽 기준 41도 돌림)에서 땄다. 하천과 먼 건물은 OpenStreetMap 자료
-import * as T from './three.js?a=28a0fa9e'
-import D from './data.js?a=28a0fa9e'
+import * as T from './three.js?a=1f5e345b'
+import D from './data.js?a=1f5e345b'
 export const FL1 = 3.8, FLH = 2.8, PARA = 1.45
 export const topOf = f => FL1 + FLH * (f - 1)
 export const floorY = f => f < 2 ? 0 : FL1 + FLH * (f - 2)
@@ -54,7 +54,7 @@ function lamps() {
   { const po = new Inst(), hd = new Inst(); for (const q of L) { po.add(q[0], q[1] + 4, q[2], .16, 8, .16); hd.add(q[0], q[1] + 8, q[2], 1.5, .14, .4) } g.add(po.mesh(std(0x565b61, .6), false), hd.mesh(std(0xe3e5e6, .5), false)) }
   for (const m of [pt, pool]) { m.visible = false; nightOnly.push(m); g.add(m) } return g
 }
-function canvas(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d', w * h > 3e6 ? { willReadFrequently: true } : undefined), w, h); return c } // 큰 지도 그림은 픽셀을 읽어 색을 바꾸므로(calm) 읽기가 빠른 방식으로
+function canvas(w, h, draw) { const c = document.createElement('canvas'); c.width = w; c.height = h; draw(c.getContext('2d', { willReadFrequently: true }), w, h); return c } // 큰 지도 그림은 픽셀을 읽어 색을 바꾸므로(calm) 읽기가 빠른 방식으로
 function tex(c, srgb = true, rep = true) { const t = new T.CanvasTexture(c); if (srgb) t.colorSpace = T.SRGBColorSpace; if (rep) t.wrapS = t.wrapT = T.RepeatWrapping; t.anisotropy = 8; return t }
 const DK = '#4b4e53', BR = '#7b5a49'
 function face(spec, bg = [], frame = '#9da1a4', share) {
